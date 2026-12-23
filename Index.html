@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nails by Vanessa | Luxury Nail Studio</title>
+<meta name="description" content="Nails by Vanessa, luxury nail art, gel, acrylic and pedicures.">
+<style>
+  :root{
+    --pink:#ff2d95; --pink-soft:#ffd6ea; --nude:#f6e7e1;
+    --gold:#d4af37; --gold-light:#f5e6a8; --ink:#1a1014; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Georgia','Times New Roman',serif;background:var(--nude);color:var(--ink);overflow-x:hidden;line-height:1.6}
+  h1,h2,h3{font-family:'Didot','Bodoni 72','Playfair Display',Georgia,serif;font-weight:700;letter-spacing:.5px}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- 3D floating petals background ---------- */
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .petal{position:absolute;top:-10%;width:18px;height:18px;background:radial-gradient(circle at 30% 30%,#fff,var(--pink-soft) 60%,var(--pink));
+    border-radius:150% 0 150% 0;opacity:.7;animation:fall linear infinite;filter:drop-shadow(0 4px 6px rgba(255,45,149,.3))}
+  @keyframes fall{
+    0%{transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0);}
+    50%{transform:translate3d(60px,50vh,120px) rotateX(360deg) rotateY(180deg) rotateZ(90deg);}
+    100%{transform:translate3d(-40px,110vh,-80px) rotateX(720deg) rotateY(360deg) rotateZ(180deg);}
+  }
+
+  /* ---------- Navigation ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(26,16,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold)}
+  .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;flex-wrap:wrap;gap:10px}
+  .logo{font-family:'Didot','Bodoni 72',Georgia,serif;font-size:1.5rem;color:var(--gold-light);letter-spacing:1px}
+  .logo span{color:var(--pink)}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .nav-links a{color:#f3e9e4;font-size:.9rem;text-transform:uppercase;letter-spacing:2px;padding:6px 2px;border-bottom:2px solid transparent;transition:.3s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);border-color:var(--pink)}
+
+  /* ---------- Pages ---------- */
+  main{position:relative;z-index:1;min-height:75vh}
+  .page{display:none;animation:pageIn .8s ease both;perspective:1200px}
+  .page.active{display:block}
+  @keyframes pageIn{from{opacity:0;transform:translateY(30px) rotateX(8deg)}to{opacity:1;transform:none}}
+  section{padding:80px 22px}
+  .wrap{max-width:1100px;margin:auto}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(160deg,rgba(26,16,20,.88),rgba(255,45,149,.55)),
+      radial-gradient(circle at 20% 20%,#ffb3d9,transparent 40%),
+      radial-gradient(circle at 80% 70%,var(--gold),transparent 35%),#2a1620;color:#fff;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.1;transform-style:preserve-3d;
+    text-shadow:0 10px 30px rgba(0,0,0,.4),0 0 40px rgba(255,45,149,.5);animation:float3d 6s ease-in-out infinite}
+  .hero h1 em{color:var(--gold-light);font-style:italic}
+  @keyframes float3d{0%,100%{transform:rotateX(6deg) rotateY(-6deg) translateZ(0)}50%{transform:rotateX(-6deg) rotateY(6deg) translateZ(30px)}}
+  .hero p{font-size:1.15rem;margin:20px auto 34px;max-width:560px;color:#fbe9f2}
+  .btn{display:inline-block;padding:14px 32px;margin:6px;border-radius:40px;font-family:Georgia,serif;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;transition:transform .3s,box-shadow .3s;cursor:pointer;border:none}
+  .btn-pink{background:linear-gradient(135deg,var(--pink),#ff79bd);color:#fff;box-shadow:0 10px 25px rgba(255,45,149,.45)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--ink);box-shadow:0 10px 25px rgba(212,175,55,.4)}
+  .btn:hover{transform:translateY(-4px) scale(1.03)}
+
+  /* ---------- Titles & reveal ---------- */
+  .title{text-align:center;margin-bottom:50px}
+  .title h2{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--ink)}
+  .title h2 span{color:var(--pink)}
+  .title .line{width:90px;height:3px;margin:14px auto 0;background:linear-gradient(90deg,var(--gold),var(--pink))}
+  .reveal{opacity:0;transform:translateY(40px) rotateX(10deg);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- 3D tilt cards ---------- */
+  .grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--card);border-radius:22px;padding:34px 28px;text-align:center;
+    box-shadow:0 20px 40px rgba(122,40,80,.15);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .4s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.5),transparent 70%);transform:translateX(-100%);transition:transform .8s}
+  .card:hover::before{transform:translateX(100%)}
+  .card:hover{box-shadow:0 30px 60px rgba(255,45,149,.3)}
+  .card .icon{font-size:2.6rem;display:block;margin-bottom:12px;transform:translateZ(40px)}
+  .card h3{font-size:1.4rem;margin-bottom:10px;transform:translateZ(30px)}
+  .card p{color:#5a4450;transform:translateZ(20px)}
+  .price{font-size:1.6rem;color:var(--pink);margin-top:14px;transform:translateZ(30px);font-weight:700}
+
+  /* ---------- Gallery placeholders ---------- */
+  .gal{aspect-ratio:3/4;border-radius:18px;position:relative;overflow:hidden;cursor:pointer;transform-style:preserve-3d;transition:transform .3s;
+    box-shadow:0 18px 35px rgba(26,16,20,.25)}
+  .gal:hover{transform:rotateY(8deg) rotateX(-6deg) scale(1.03)}
+  .gal .label{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(26,16,20,.85));color:var(--gold-light);text-align:center;font-style:italic}
+  .g1{background:radial-gradient(circle at 30% 30%,#fff,#ff79bd 45%,#ff2d95)}
+  .g2{background:radial-gradient(circle at 70% 30%,#f5e6a8,#d4af37 40%,#7a2850)}
+  .g3{background:linear-gradient(135deg,#f6e7e1,#ffd6ea 50%,#ff2d95)}
+  .g4{background:radial-gradient(circle at 50% 70%,#fff,#d4af37 30%,#1a1014)}
+  .g5{background:linear-gradient(160deg,#8b1e3f,#ff2d95 60%,#ffd6ea)}
+  .g6{background:radial-gradient(circle at 20% 80%,#ffd6ea,#f5e6a8 40%,#ff2d95)}
+
+  /* ---------- Forms ---------- */
+  .form{max-width:620px;margin:auto;background:#fff;padding:40px;border-radius:24px;box-shadow:0 25px 50px rgba(122,40,80,.2);transform-style:preserve-3d}
+  .form label{display:block;margin:14px 0 6px;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;color:#7a2850}
+  .form input,.form select,.form textarea{width:100%;padding:13px 15px;border:1px solid #ecc6dc;border-radius:12px;font:inherit;background:#fffafd;transition:.3s}
+  .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,45,149,.15)}
+  .form .btn{width:100%;margin-top:22px}
+
+  .contact-box{text-align:center;margin-top:40px;font-size:1.1rem}
+  .contact-box a{color:var(--pink);font-weight:700}
+
+  /* ---------- Legal pages ---------- */
+  .legal{max-width:860px;margin:auto;background:#fff;padding:50px 46px;border-radius:24px;box-shadow:0 25px 50px rgba(122,40,80,.12)}
+  .legal h2{color:var(--pink);font-size:1.7rem;margin:30px 0 10px}
+  .legal h2:first-child{margin-top:0}
+  .legal p,.legal li{color:#4a3a42;margin-bottom:10px}
+  .legal ul{padding-left:22px}
+  .legal .updated{color:#999;font-style:italic;margin-bottom:20px}
+
+  .safety-list{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .safety-list div{background:#fff;padding:26px;border-radius:18px;border-left:5px solid var(--gold);box-shadow:0 12px 25px rgba(122,40,80,.1);transition:transform .4s}
+  .safety-list div:hover{transform:translateY(-8px) rotateX(4deg)}
+  .safety-list h3{font-size:1.2rem;margin-bottom:8px}
+
+  /* ---------- Footer ---------- */
+  footer{position:relative;z-index:1;background:var(--ink);color:#d9c7cf;text-align:center;padding:40px 22px}
+  footer .logo{display:block;margin-bottom:10px}
+  footer a{color:var(--gold-light)}
+  footer small{display:block;margin-top:18px;color:#8e7b84}
+
+  @media (max-width:640px){
+    .legal,.form{padding:28px 20px}
+    .hero h1{font-size:2.4rem}
+    .nav-links{gap:12px;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals" id="petals"></div>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="logo">Nails by <span>Vanessa</span></a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#book">Book</a>
+      <a href="#safety">Safety</a>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <div class="page" id="home" data-page>
+    <section class="hero">
+      <div>
+        <h1>Nails by <em>Vanessa</em></h1>
+        <p>Luxury nail artistry, crafted with precision, care and a little bit of sparkle.</p>
+        <a href="#book" class="btn btn-pink">Book Your Appointment</a>
+        <a href="#services" class="btn btn-gold">View Our Work</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="title reveal"><h2>Why Clients <span>Love Us</span></h2><div class="line"></div></div>
+        <div class="grid">
+          <div class="card tilt reveal"><span class="icon">💎</span><h3>Signature Art</h3><p>Hand-painted florals, 3D flowers, gold detailing and crystal accents.</p></div>
+          <div class="card tilt reveal"><span class="icon">🌸</span><h3>Gel, Acrylic &amp; Pedicures</h3><p>Shapes from classic square to stiletto, with French, ombre and chrome finishes.</p></div>
+          <div class="card tilt reveal"><span class="icon">✨</span><h3>Clean &amp; Safe</h3><p>Sterilised tools, fresh files and a hygienic station for every client.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <div class="page" id="services" data-page>
+    <section>
+      <div class="wrap">
+        <div class="title reveal"><h2>Our <span>Services</span></h2><div class="line"></div></div>
+        <div class="grid">
+          <div class="card tilt reveal"><span class="icon">💅</span><h3>Gel Manicure</h3><p>Long-lasting shine with your choice of colour and design.</p><div class="price">From R CHANGE</div></div>
+          <div class="card tilt reveal"><span class="icon">👑</span><h3>Acrylic Extensions</h3><p>Shapes and lengths built to suit your style.</p><div class="price">From R CHANGE</div></div>
+          <div class="card tilt reveal"><span class="icon">🦶</span><h3>Luxury Pedicure</h3><p>Soak, scrub, nail shaping and polish or gel finish.</p><div class="price">From R CHANGE</div></div>
+          <div class="card tilt reveal"><span class="icon">🎨</span><h3>Custom Nail Art</h3><p>Florals, animal prints, gold lines and 3D designs.</p><div class="price">From R CHANGE</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:20px">
+      <div class="wrap">
+        <div class="title reveal"><h2>Recent <span>Creations</span></h2><div class="line"></div></div>
+        <div class="grid">
+          <div class="gal g1 reveal"><div class="label">Pink Florals</div></div>
+          <div class="gal g2 reveal"><div class="label">Gold Luxe</div></div>
+          <div class="gal g3 reveal"><div class="label">Ombre Blush</div></div>
+          <div class="gal g4 reveal"><div class="label">Crystal Stiletto</div></div>
+          <div class="gal g5 reveal"><div class="label">Bold Burgundy</div></div>
+          <div class="gal g6 reveal"><div class="label">Sweet Pink Toes</div></div>
+        </div>
+        <p style="text-align:center;margin-top:30px;color:#7a2850"><em>Gallery photos coming soon.</em></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ BOOK ============ -->
+  <div class="page" id="book" data-page>
+    <section>
+      <div class="wrap">
+        <div class="title reveal"><h2>Book <span>Now</span></h2><div class="line"></div></div>
+        <form class="form reveal" id="bookingForm">
+          <label>Your Name</label>
+          <input type="text" id="name" required placeholder="e.g. Thandi">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" required placeholder="e.g. 082 123 4567">
+          <label>Service</label>
+          <select id="service">
+            <option>Gel Manicure</option>
+            <option>Acrylic Extensions</option>
+            <option>Luxury Pedicure</option>
+            <option>Custom Nail Art</option>
+          </select>
+          <label>Preferred Date &amp; Time</label>
+          <input type="text" id="when" placeholder="e.g. Saturday 10:00">
+          <label>Notes (design ideas, allergies)</label>
+          <textarea id="notes" rows="4" placeholder="Tell Vanessa what you have in mind"></textarea>
+          <button type="submit" class="btn btn-pink">Send Booking on WhatsApp</button>
+        </form>
+
+        <div class="contact-box reveal">
+          <p>Prefer to call?</p>
+          <p><a href="tel:+27839888469">083 988 8469</a> &nbsp;|&nbsp; <a href="tel:+27684881179">068 488 1179</a></p>
+          <p style="margin-top:14px"><em>Opening hours: CHANGE (e.g. Mon to Sat, 09:00 to 18:00)</em></p>
+          <p><em>Address: CHANGE</em></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ SAFETY ============ -->
+  <div class="page" id="safety" data-page>
+    <section>
+      <div class="wrap">
+        <div class="title reveal"><h2>Safety &amp; <span>Hygiene</span></h2><div class="line"></div></div>
+        <div class="safety-list">
+          <div class="reveal"><h3>Sterilised Tools</h3><p>All tools are cleaned and sterilised between every client. Disposable files and buffers are used where possible.</p></div>
+          <div class="reveal"><h3>Clean Workspace</h3><p>Surfaces and towels are disinfected before each appointment.</p></div>
+          <div class="reveal"><h3>Allergy &amp; Patch Test</h3><p>Please tell us about any allergies or sensitivities before your service. We may recommend a patch test for chemical products.</p></div>
+          <div class="reveal"><h3>Medical Conditions</h3><p>If you have diabetes, a skin or nail infection, or circulation problems, please let us know before a pedicure.</p></div>
+          <div class="reveal"><h3>Aftercare</h3><p>Avoid soaking your nails for 24 hours. Use cuticle oil daily to keep your nails healthy and long-lasting.</p></div>
+          <div class="reveal"><h3>Stop Signs</h3><p>Tell us immediately if you feel burning, pain or itching. We will stop and advise you.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ TERMS ============ -->
+  <div class="page" id="terms" data-page>
+    <section>
+      <div class="legal reveal">
+        <h1>Terms &amp; Conditions</h1>
+        <p class="updated">Last updated: December 2026</p>
+        <h2>1. Bookings</h2>
+        <p>Appointments are confirmed once Nails by Vanessa replies to your booking request by phone or WhatsApp.</p>
+        <h2>2. Cancellations &amp; Late Arrivals</h2>
+        <ul>
+          <li>Please give at least 24 hours' notice to cancel or reschedule.</li>
+          <li>Late arrivals may shorten your appointment or require rebooking.</li>
+          <li>CHANGE: deposit or cancellation fee policy, if any.</li>
+        </ul>
+        <h2>3. Pricing</h2>
+        <p>Prices are shown as starting rates and may change depending on the design, length and condition of your nails.</p>
+        <h2>4. Health &amp; Results</h2>
+        <p>By booking you confirm that you have disclosed any allergies or medical conditions. Results vary between clients, and nail enhancements may need maintenance.</p>
+        <h2>5. Photos</h2>
+        <p>Photos of finished work may be used on our website and social media. Please tell us if you do not want your photo shared.</p>
+        <h2>6. Liability</h2>
+        <p>We take every care in our work. We are not responsible for damage caused by failing to follow aftercare advice or by products used outside the salon.</p>
+        <h2>7. Changes</h2>
+        <p>We may update these terms at any time. The current version is always shown on this page.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ PRIVACY ============ -->
+  <div class="page" id="privacy" data-page>
+    <section>
+      <div class="legal reveal">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated: December 2026</p>
+        <h2>1. What We Collect</h2>
+        <p>When you book, we collect your name, phone number, chosen service, preferred time and any notes you add. We do not collect payment card details on this website.</p>
+        <h2>2. How We Use It</h2>
+        <ul>
+          <li>To confirm and manage your appointments.</li>
+          <li>To contact you about your booking.</li>
+          <li>To keep basic health and allergy notes needed for safe treatment.</li>
+        </ul>
+        <h2>3. Sharing</h2>
+        <p>We do not sell your information. It is only shared where required by law.</p>
+        <h2>4. Your Rights (POPIA)</h2>
+        <p>Under the Protection of Personal Information Act you may ask to see, correct or delete your personal information. Contact us at CHANGE email or on 083 988 8469.</p>
+        <h2>5. Security</h2>
+        <p>Booking details are sent directly to Vanessa by WhatsApp or phone and are kept only as long as needed for your appointments.</p>
+        <h2>6. Contact</h2>
+        <p>Information Officer: Vanessa, Nails by Vanessa. CHANGE email address.</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <span class="logo">Nails by <span style="color:var(--pink)">Vanessa</span></span>
+  <p>083 988 8469 &nbsp;|&nbsp; 068 488 1179</p>
+  <p><a href="#terms">Terms</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="#safety">Safety</a></p>
+  <small>© 2026 Nails by Vanessa. All rights reserved.</small>
+</footer>
+
+<script>
+  // ---------- Page router ----------
+  const pages = document.querySelectorAll('[data-page]');
+  const links = document.querySelectorAll('.nav-links a');
+  function route(){
+    const id = (location.hash || '#home').slice(1);
+    const target = document.getElementById(id) && document.getElementById(id).hasAttribute('data-page') ? id : 'home';
+    pages.forEach(p => p.classList.toggle('active', p.id === target));
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + target));
+    window.scrollTo({top:0, behavior:'instant'});
+    setTimeout(revealNow, 60);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // ---------- Scroll reveal ----------
+  function revealNow(){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold:.15});
+    document.querySelectorAll('.page.active .reveal:not(.show)').forEach(el => io.observe(el));
+  }
+
+  // ---------- 3D tilt on cards ----------
+  document.addEventListener('mousemove', e => {
+    const card = e.target.closest('.tilt, .gal');
+    if(!card) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(20px)`;
+  });
+  document.addEventListener('mouseout', e => {
+    const card = e.target.closest && e.target.closest('.tilt, .gal');
+    if(card) card.style.transform = '';
+  });
+
+  // ---------- Floating petals ----------
+  const petalBox = document.getElementById('petals');
+  for(let i=0;i<22;i++){
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.style.left = Math.random()*100 + '%';
+    p.style.animationDuration = (8 + Math.random()*10) + 's';
+    p.style.animationDelay = (-Math.random()*15) + 's';
+    p.style.transform = `scale(${.5+Math.random()})`;
+    petalBox.appendChild(p);
+  }
+
+  // ---------- Booking via WhatsApp ----------
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = `Hi Vanessa, I would like to book.%0A` +
+      `Name: ${encodeURIComponent(document.getElementById('name').value)}%0A` +
+      `Phone: ${encodeURIComponent(document.getElementById('phone').value)}%0A` +
+      `Service: ${encodeURIComponent(document.getElementById('service').value)}%0A` +
+      `When: ${encodeURIComponent(document.getElementById('when').value)}%0A` +
+      `Notes: ${encodeURIComponent(document.getElementById('notes').value)}`;
+    window.open('https://wa.me/27839888469?text=' + msg, '_blank');
+  });
+</script>
+</body>
+</html>
